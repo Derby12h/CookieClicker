@@ -7,23 +7,20 @@
 <title>Cookie Factory</title>
 
 <style>
-*{
-    box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
     margin:0;
     font-family:Arial,sans-serif;
-    background:linear-gradient(135deg,#2b160b,#6b3517);
+    background:linear-gradient(135deg,#211006,#713a16);
     color:white;
     min-height:100vh;
-    overflow-x:hidden;
 }
 
 header{
     text-align:center;
-    padding:18px;
-    background:rgba(0,0,0,.35);
+    padding:15px;
+    background:rgba(0,0,0,.4);
     border-bottom:3px solid #d99a42;
 }
 
@@ -35,7 +32,6 @@ header h1{
 #total{
     font-size:25px;
     font-weight:bold;
-    margin-top:5px;
 }
 
 .game{
@@ -44,109 +40,113 @@ header h1{
 }
 
 .left{
-    width:48%;
+    width:45%;
     min-height:700px;
     display:flex;
     flex-direction:column;
-    align-items:center;
     justify-content:center;
-    border-right:3px solid rgba(255,255,255,.15);
+    align-items:center;
 }
 
 .right{
-    width:52%;
+    width:55%;
     padding:20px;
     overflow-y:auto;
     max-height:calc(100vh - 100px);
+    border-left:3px solid rgba(255,255,255,.15);
 }
 
 #cookie{
     width:330px;
     height:330px;
     border-radius:50%;
-    border:12px solid #7b3d13;
-    background:
-        radial-gradient(circle at 30% 25%,#ffd98a,#d98732 65%,#9b4b19);
+    border:12px solid #71360f;
+    background:radial-gradient(circle at 30% 25%,#ffe09a,#d88932 65%,#984916);
     box-shadow:
-        0 18px 0 #54250d,
+        0 18px 0 #4c210b,
         0 25px 35px rgba(0,0,0,.5),
-        inset 0 0 30px rgba(100,40,0,.4);
+        inset 0 0 35px rgba(100,40,0,.4);
     cursor:pointer;
     position:relative;
-    transition:.08s;
     user-select:none;
+    transition:.08s;
 }
 
 #cookie:active{
-    transform:scale(.94);
+    transform:scale(.93);
     box-shadow:
-        0 8px 0 #54250d,
+        0 7px 0 #4c210b,
         0 12px 20px rgba(0,0,0,.5);
 }
 
 .chip{
     position:absolute;
-    width:25px;
-    height:25px;
+    width:27px;
+    height:27px;
     border-radius:50%;
-    background:#5a250d;
-    box-shadow:inset 3px 3px 4px rgba(255,255,255,.12);
+    background:#57220c;
 }
 
-.c1{left:70px;top:75px}
-.c2{left:180px;top:55px}
-.c3{left:240px;top:130px}
-.c4{left:100px;top:175px}
-.c5{left:185px;top:215px}
-.c6{left:55px;top:225px}
-.c7{left:140px;top:110px}
-.c8{left:245px;top:230px}
-.c9{left:120px;top:265px}
+.c1{left:60px;top:70px}
+.c2{left:170px;top:55px}
+.c3{left:235px;top:115px}
+.c4{left:105px;top:160px}
+.c5{left:185px;top:205px}
+.c6{left:55px;top:215px}
+.c7{left:135px;top:105px}
+.c8{left:240px;top:220px}
+.c9{left:115px;top:260px}
 
 #perSecond{
     margin-top:35px;
-    font-size:20px;
     color:#ffd889;
+    font-size:20px;
     font-weight:bold;
 }
 
 .sectionTitle{
     font-size:28px;
-    margin:5px 0 15px;
     color:#ffd889;
+    font-weight:bold;
+    margin-bottom:15px;
 }
 
 .upgrade{
+    width:100%;
+    min-height:90px;
     display:flex;
     align-items:center;
     gap:15px;
-    background:linear-gradient(90deg,#5a2d12,#8c481c);
+    margin-bottom:12px;
+    padding:12px;
     border:2px solid #c47a32;
     border-radius:10px;
-    padding:14px;
-    margin-bottom:12px;
+    background:linear-gradient(90deg,#54280e,#884417);
+    color:white;
+    text-align:left;
     cursor:pointer;
-    transition:.15s;
 }
 
 .upgrade:hover{
-    transform:translateX(-4px);
-    background:linear-gradient(90deg,#704016,#a95b24);
+    background:linear-gradient(90deg,#743c15,#aa5a20);
+    transform:translateX(-3px);
 }
 
-.upgrade.disabled{
+.upgrade:disabled{
     opacity:.45;
     cursor:not-allowed;
+    transform:none;
 }
 
 .icon{
-    width:60px;
-    height:60px;
+    width:62px;
+    height:62px;
+    min-width:62px;
     display:flex;
-    justify-content:center;
     align-items:center;
+    justify-content:center;
     font-size:38px;
-    background:#351a0b;
+    background:#321507;
     border-radius:8px;
 }
 
@@ -155,80 +155,52 @@ header h1{
 }
 
 .name{
-    font-size:22px;
+    font-size:21px;
     font-weight:bold;
 }
 
 .desc{
-    color:#e9c99c;
     margin-top:4px;
+    color:#e8c79b;
 }
 
 .cost{
-    font-size:20px;
-    font-weight:bold;
-    color:#ffd45e;
     margin-top:7px;
-}
-
-#golden{
-    position:fixed;
-    width:75px;
-    height:75px;
-    border-radius:50%;
-    background:radial-gradient(circle,#fff5a1,#ffd000,#c77c00);
-    border:5px solid #fff1a0;
-    box-shadow:0 0 25px #ffd000;
-    display:none;
-    z-index:50;
-    cursor:pointer;
-    animation:goldPulse .7s infinite alternate;
-}
-
-@keyframes goldPulse{
-    from{transform:scale(1)}
-    to{transform:scale(1.12)}
-}
-
-#message{
-    position:fixed;
-    left:50%;
-    top:18%;
-    transform:translateX(-50%);
-    font-size:30px;
+    font-size:20px;
+    color:#ffd45e;
     font-weight:bold;
-    color:#ffe27a;
-    text-shadow:3px 3px 5px #000;
-    pointer-events:none;
-    z-index:100;
+}
+
+.special{
+    margin-top:25px;
 }
 
 #achievements{
     margin-top:25px;
-    padding:15px;
     background:rgba(0,0,0,.25);
+    padding:15px;
     border-radius:10px;
 }
 
 .achievement{
-    padding:8px;
+    padding:9px;
     margin:5px 0;
+    background:#44250f;
     border-radius:5px;
-    background:#513018;
 }
 
-.unlocked{
-    background:#76500d;
-    color:#fff2a3;
+.achievement.unlocked{
+    background:#76520e;
+    color:#fff0a0;
 }
 
 .buttons{
+    margin-top:15px;
     display:flex;
     gap:10px;
-    margin-top:15px;
 }
 
-button{
+.buttons button{
     padding:10px 15px;
     border:0;
     border-radius:6px;
@@ -236,16 +208,52 @@ button{
     cursor:pointer;
 }
 
+#save{
+    background:#e0a52b;
+}
+
 #reset{
-    background:#c0392b;
+    background:#c9362c;
     color:white;
 }
 
-#save{
-    background:#e6a92b;
+#message{
+    position:fixed;
+    top:15%;
+    left:50%;
+    transform:translateX(-50%);
+    color:#ffe27a;
+    font-size:30px;
+    font-weight:bold;
+    text-shadow:3px 3px 5px black;
+    pointer-events:none;
+    z-index:100;
+}
+
+#golden{
+    position:fixed;
+    width:80px;
+    height:80px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:radial-gradient(circle,#fff5a0,#ffd000,#c77700);
+    border:5px solid #fff0a0;
+    box-shadow:0 0 30px #ffd000;
+    cursor:pointer;
+    z-index:50;
+    font-size:40px;
+    animation:pulse .6s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1)}
+    to{transform:scale(1.12)}
 }
 
 @media(max-width:800px){
+
     .game{
         flex-direction:column;
     }
@@ -254,23 +262,15 @@ button{
         width:100%;
     }
 
-    .left{
-        min-height:500px;
-        border-right:0;
-        border-bottom:3px solid rgba(255,255,255,.15);
-    }
-
     .right{
         max-height:none;
+        border-left:0;
+        border-top:3px solid rgba(255,255,255,.15);
     }
 
     #cookie{
         width:270px;
         height:270px;
-    }
-
-    .chip{
-        transform:scale(.8);
     }
 }
 </style>
@@ -285,54 +285,58 @@ button{
 
 <div class="game">
 
-    <div class="left">
+<div class="left">
 
-        <div id="cookie">
+    <div id="cookie">
 
-            <div class="chip c1"></div>
-            <div class="chip c2"></div>
-            <div class="chip c3"></div>
-            <div class="chip c4"></div>
-            <div class="chip c5"></div>
-            <div class="chip c6"></div>
-            <div class="chip c7"></div>
-            <div class="chip c8"></div>
-            <div class="chip c9"></div>
-
-        </div>
-
-        <div id="perSecond">
-            +0 cookies / second
-        </div>
-
-        <div class="buttons">
-            <button id="save" onclick="saveGame()">SAVE GAME</button>
-            <button id="reset" onclick="resetGame()">RESET</button>
-        </div>
+        <div class="chip c1"></div>
+        <div class="chip c2"></div>
+        <div class="chip c3"></div>
+        <div class="chip c4"></div>
+        <div class="chip c5"></div>
+        <div class="chip c6"></div>
+        <div class="chip c7"></div>
+        <div class="chip c8"></div>
+        <div class="chip c9"></div>
 
     </div>
 
+    <div id="perSecond">
+        +0 cookies / second
+    </div>
 
-    <div class="right">
+    <div class="buttons">
+        <button id="save">💾 SAVE GAME</button>
+        <button id="reset">RESET</button>
+    </div>
+
+</div>
+
+<div class="right">
+
+    <div class="sectionTitle">
+        🏭 COOKIE BUILDINGS
+    </div>
+
+    <div id="buildings"></div>
+
+    <div class="sectionTitle special">
+        ⭐ SPECIAL UPGRADES
+    </div>
+
+    <div id="specialUpgrades"></div>
+
+    <div id="achievements">
 
         <div class="sectionTitle">
-            UPGRADES
+            🏆 ACHIEVEMENTS
         </div>
 
-        <div id="upgrades"></div>
-
-
-        <div id="achievements">
-
-            <div class="sectionTitle">
-                ACHIEVEMENTS
-            </div>
-
-            <div id="achievementList"></div>
-
-        </div>
+        <div id="achievementList"></div>
 
     </div>
+
+</div>
 
 </div>
 
@@ -342,31 +346,30 @@ button{
 
 <script>
 
+/* ==================================
+   GAME DATA
+================================== */
+
 let cookies=0;
 let totalCookies=0;
 
 let clickPower=1;
 
-let lastTime=Date.now();
-
 let buildings={
-
     cursor:0,
     grandma:0,
     farm:0,
     factory:0,
     mine:0,
     bank:0
-
 };
-
 
 const buildingData={
 
     cursor:{
         name:"Cursor",
         icon:"👆",
-        baseCost:15,
+        cost:15,
         cps:.1,
         description:"Automatically clicks the cookie."
     },
@@ -374,58 +377,54 @@ const buildingData={
     grandma:{
         name:"Grandma",
         icon:"👵",
-        baseCost:100,
+        cost:100,
         cps:1,
-        description:"A nice grandma baking cookies."
+        description:"Bakes cookies for you."
     },
 
     farm:{
         name:"Cookie Farm",
         icon:"🌾",
-        baseCost:500,
+        cost:500,
         cps:5,
-        description:"Grows delicious cookie ingredients."
+        description:"Grows ingredients for cookies."
     },
 
     factory:{
         name:"Factory",
         icon:"🏭",
-        baseCost:3000,
+        cost:3000,
         cps:25,
-        description:"Industrial cookie production."
+        description:"Mass-produces cookies."
     },
 
     mine:{
         name:"Cookie Mine",
         icon:"⛏️",
-        baseCost:15000,
+        cost:15000,
         cps:100,
-        description:"Digs cookies straight from the ground."
+        description:"Mines cookies from underground."
     },
 
     bank:{
         name:"Cookie Bank",
         icon:"🏦",
-        baseCost:100000,
+        cost:100000,
         cps:500,
-        description:"Makes cookies from cookie investments."
+        description:"Turns investments into cookies."
     }
 
 };
 
-
-/* ==========================
-   UPGRADES
-========================== */
-
-const upgrades=[
+const specialUpgrades=[
 
     {
         name:"Stronger Fingers",
         icon:"💪",
         cost:100,
         description:"+1 cookie per click",
-        buy:function(){
+        bought:false,
+        action:function(){
             clickPower+=1;
         }
     },
@@ -434,8 +433,9 @@ const upgrades=[
         name:"Chocolate Chips",
         icon:"🍫",
         cost:1000,
-        description:"Cookies are worth twice as much per click",
-        buy:function(){
+        description:"Double your click power",
+        bought:false,
+        action:function(){
             clickPower*=2;
         }
     },
@@ -445,7 +445,8 @@ const upgrades=[
         icon:"✨",
         cost:10000,
         description:"+10 cookies per click",
-        buy:function(){
+        bought:false,
+        action:function(){
             clickPower+=10;
         }
     },
@@ -454,60 +455,101 @@ const upgrades=[
         name:"Mega Oven",
         icon:"🔥",
         cost:100000,
-        description:"Doubles all automatic production",
-        buy:function(){
+        description:"Double all building production",
+        bought:false,
+        action:function(){
+
             for(let key in buildingData){
                 buildingData[key].cps*=2;
             }
+
+        }
+    },
+
+    {
+        name:"Cookie Multiplier",
+        icon:"🚀",
+        cost:1000000,
+        description:"Triple your click power",
+        bought:false,
+        action:function(){
+            clickPower*=3;
         }
     }
 
 ];
 
-let boughtUpgrades=[];
+const achievementData=[
+
+    {
+        name:"First Cookie",
+        check:()=>totalCookies>=1
+    },
+
+    {
+        name:"Cookie Beginner",
+        check:()=>totalCookies>=100
+    },
+
+    {
+        name:"Cookie Lover",
+        check:()=>totalCookies>=10000
+    },
+
+    {
+        name:"Cookie Master",
+        check:()=>totalCookies>=1000000
+    },
+
+    {
+        name:"Cookie Billionaire",
+        check:()=>totalCookies>=1000000000
+    }
+
+];
+
+let achievements=[];
 
 
-/* ==========================
-   CLICK COOKIE
-========================== */
+/* ==================================
+   COOKIE CLICK
+================================== */
 
 document.getElementById("cookie")
-.addEventListener("click",function(){
+.addEventListener("click",()=>{
 
     cookies+=clickPower;
-
     totalCookies+=clickPower;
 
     showMessage(
         "+"+format(clickPower)
     );
 
-    update();
-
+    updateDisplay();
     checkAchievements();
 
 });
 
 
-/* ==========================
+/* ==================================
    BUILDING COST
-========================== */
+================================== */
 
 function getCost(type){
 
     const data=buildingData[type];
 
     return Math.floor(
-        data.baseCost*
+        data.cost*
         Math.pow(1.15,buildings[type])
     );
 
 }
 
 
-/* ==========================
+/* ==================================
    BUY BUILDING
-========================== */
+================================== */
 
 function buyBuilding(type){
 
@@ -520,45 +562,45 @@ function buyBuilding(type){
 
     buildings[type]++;
 
-    update();
+    updateDisplay();
 
 }
 
 
-/* ==========================
-   BUY UPGRADE
-========================== */
+/* ==================================
+   BUY SPECIAL UPGRADE
+================================== */
 
-function buyUpgrade(index){
+function buySpecial(index){
 
-    if(boughtUpgrades.includes(index))
+    const upgrade=specialUpgrades[index];
+
+    if(upgrade.bought)
         return;
-
-    const upgrade=upgrades[index];
 
     if(cookies<upgrade.cost)
         return;
 
     cookies-=upgrade.cost;
 
-    upgrade.buy();
+    upgrade.bought=true;
 
-    boughtUpgrades.push(index);
+    upgrade.action();
 
     showMessage(
-        "UPGRADE PURCHASED!"
+        "⭐ "+upgrade.name+"!"
     );
 
-    renderUpgrades();
+    renderSpecialUpgrades();
 
-    update();
+    updateDisplay();
 
 }
 
 
-/* ==========================
-   CPS
-========================== */
+/* ==================================
+   COOKIES PER SECOND
+================================== */
 
 function getCPS(){
 
@@ -577,45 +619,16 @@ function getCPS(){
 }
 
 
-/* ==========================
-   UPDATE
-========================== */
-
-function update(){
-
-    document.getElementById("total")
-    .textContent=
-        format(cookies)+" cookies";
-
-
-    document.getElementById("perSecond")
-    .textContent=
-        "+"+
-        format(getCPS())+
-        " cookies / second";
-
-
-    document.getElementById("materials")
-        ?.remove;
-
-
-    renderBuildings();
-
-}
-
-
-/* ==========================
-   RENDER BUILDINGS
-========================== */
+/* ==================================
+   BUILDING UI
+================================== */
 
 function renderBuildings(){
 
     const container=
-        document.getElementById("upgrades");
+        document.getElementById("buildings");
 
-
-    let html="";
-
+    container.innerHTML="";
 
     for(let key in buildingData){
 
@@ -625,16 +638,15 @@ function renderBuildings(){
         const cost=
             getCost(key);
 
-        const disabled=
-            cookies<cost
-            ?"disabled"
-            :"";
+        const button=
+            document.createElement("button");
 
+        button.className="upgrade";
 
-        html+=`
+        button.disabled=
+            cookies<cost;
 
-        <div class="upgrade ${disabled}"
-             onclick="buyBuilding('${key}')">
+        button.innerHTML=`
 
             <div class="icon">
                 ${data.icon}
@@ -643,12 +655,13 @@ function renderBuildings(){
             <div class="info">
 
                 <div class="name">
-                    ${data.name}
-                    ×${buildings[key]}
+                    ${data.name} × ${buildings[key]}
                 </div>
 
                 <div class="desc">
                     ${data.description}
+                    <br>
+                    +${format(data.cps)} cookies/sec
                 </div>
 
                 <div class="cost">
@@ -656,122 +669,93 @@ function renderBuildings(){
                 </div>
 
             </div>
-
-        </div>
-
         `;
 
-    }
+        button.addEventListener(
+            "click",
+            ()=>buyBuilding(key)
+        );
 
-
-    html+=`
-
-    <div class="sectionTitle"
-         style="margin-top:25px">
-
-         SPECIAL UPGRADES
-
-    </div>
-
-    `;
-
-
-    for(
-        let i=0;
-        i<upgrades.length;
-        i++
-    ){
-
-        const upgrade=upgrades[i];
-
-        const bought=
-            boughtUpgrades.includes(i);
-
-        const disabled=
-            bought ||
-            cookies<upgrade.cost
-            ?"disabled"
-            :"";
-
-
-        html+=`
-
-        <div class="upgrade ${disabled}"
-             onclick="buyUpgrade(${i})">
-
-            <div class="icon">
-                ${upgrade.icon}
-            </div>
-
-            <div class="info">
-
-                <div class="name">
-                    ${bought
-                        ?"✓ "
-                        :""
-                    }${upgrade.name}
-                </div>
-
-                <div class="desc">
-                    ${upgrade.description}
-                </div>
-
-                <div class="cost">
-                    ${bought
-                        ?"PURCHASED"
-                        :"🍪 "+format(upgrade.cost)
-                    }
-                </div>
-
-            </div>
-
-        </div>
-
-        `;
+        container.appendChild(button);
 
     }
-
-
-    container.innerHTML=html;
 
 }
 
 
-/* ==========================
+/* ==================================
+   SPECIAL UI
+================================== */
+
+function renderSpecialUpgrades(){
+
+    const container=
+        document.getElementById(
+            "specialUpgrades"
+        );
+
+    container.innerHTML="";
+
+    specialUpgrades.forEach(
+        (upgrade,index)=>{
+
+            const button=
+                document.createElement("button");
+
+            button.className="upgrade";
+
+            button.disabled=
+                upgrade.bought ||
+                cookies<upgrade.cost;
+
+            button.innerHTML=`
+
+                <div class="icon">
+                    ${upgrade.icon}
+                </div>
+
+                <div class="info">
+
+                    <div class="name">
+                        ${
+                            upgrade.bought
+                            ?"✓ "
+                            :""
+                        }${upgrade.name}
+                    </div>
+
+                    <div class="desc">
+                        ${upgrade.description}
+                    </div>
+
+                    <div class="cost">
+                        ${
+                            upgrade.bought
+                            ?"PURCHASED"
+                            :"🍪 "+
+                            format(upgrade.cost)
+                        }
+                    </div>
+
+                </div>
+            `;
+
+            button.addEventListener(
+                "click",
+                ()=>buySpecial(index)
+            );
+
+            container.appendChild(button);
+
+        }
+    );
+
+}
+
+
+/* ==================================
    ACHIEVEMENTS
-========================== */
-
-const achievementData=[
-
-    {
-        name:"First Cookie",
-        requirement:()=>totalCookies>=1
-    },
-
-    {
-        name:"Cookie Beginner",
-        requirement:()=>totalCookies>=100
-    },
-
-    {
-        name:"Cookie Lover",
-        requirement:()=>totalCookies>=10000
-    },
-
-    {
-        name:"Cookie Master",
-        requirement:()=>totalCookies>=1000000
-    },
-
-    {
-        name:"Cookie Empire",
-        requirement:()=>totalCookies>=100000000
-    }
-
-];
-
-let achievements=[];
-
+================================== */
 
 function checkAchievements(){
 
@@ -780,7 +764,7 @@ function checkAchievements(){
 
             if(
                 !achievements.includes(index) &&
-                achievement.requirement()
+                achievement.check()
             ){
 
                 achievements.push(index);
@@ -789,12 +773,12 @@ function checkAchievements(){
                     "🏆 "+achievement.name
                 );
 
-                renderAchievements();
-
             }
 
         }
     );
+
+    renderAchievements();
 
 }
 
@@ -806,105 +790,101 @@ function renderAchievements(){
             "achievementList"
         );
 
+    list.innerHTML="";
 
-    list.innerHTML=
-        achievementData.map(
-            (a,i)=>`
+    achievementData.forEach(
+        (achievement,index)=>{
 
-            <div class="achievement
-                ${
-                    achievements.includes(i)
+            const div=
+                document.createElement("div");
+
+            div.className=
+                "achievement "+
+                (
+                    achievements.includes(index)
                     ?"unlocked"
                     :""
-                }">
+                );
 
-                ${
-                    achievements.includes(i)
-                    ?"🏆"
-                    :"🔒"
-                }
+            div.textContent=
+                (
+                    achievements.includes(index)
+                    ?"🏆 "
+                    :"🔒 "
+                )+
+                achievement.name;
 
-                ${a.name}
+            list.appendChild(div);
 
-            </div>
-
-            `
-        ).join("");
-
-}
-
-
-/* ==========================
-   GOLDEN COOKIE
-========================== */
-
-const golden=
-    document.getElementById("golden");
-
-
-function spawnGoldenCookie(){
-
-    if(Math.random()>0.35)
-        return;
-
-
-    golden.style.display="block";
-
-    golden.style.left=
-        Math.random()*80+
-        10+"%";
-
-    golden.style.top=
-        Math.random()*70+
-        10+"%";
-
-
-    setTimeout(
-        function(){
-
-            golden.style.display="none";
-
-        },
-        8000
+        }
     );
 
 }
 
 
-golden.onclick=function(){
+/* ==================================
+   DISPLAY
+================================== */
 
-    const bonus=
-        Math.max(
-            100,
-            getCPS()*30
-        );
+function updateDisplay(){
 
+    document.getElementById("total")
+        .textContent=
+            format(cookies)+" cookies";
 
-    cookies+=bonus;
+    document.getElementById("perSecond")
+        .textContent=
+            "+"+
+            format(getCPS())+
+            " cookies / second";
 
-    totalCookies+=bonus;
+    renderBuildings();
 
+    renderSpecialUpgrades();
 
-    golden.style.display="none";
-
-
-    showMessage(
-        "✨ GOLDEN COOKIE +"+
-        format(bonus)
-    );
-
-
-    update();
-
-};
+}
 
 
-/* ==========================
+/* ==================================
+   NUMBER FORMAT
+================================== */
+
+function format(number){
+
+    if(number<1000){
+
+        return Math.floor(
+            number*10
+        )/10;
+
+    }
+
+    const suffix=[
+        "K","M","B","T","Qa","Qi"
+    ];
+
+    let i=-1;
+
+    while(
+        number>=1000 &&
+        i<suffix.length-1
+    ){
+
+        number/=1000;
+        i++;
+
+    }
+
+    return number.toFixed(2)+suffix[i];
+
+}
+
+
+/* ==================================
    MESSAGE
-========================== */
+================================== */
 
 let messageTimer;
-
 
 function showMessage(text){
 
@@ -913,155 +893,137 @@ function showMessage(text){
             "message"
         );
 
-
     message.textContent=text;
-
-
-    message.style.opacity="1";
-
 
     clearTimeout(messageTimer);
 
-
     messageTimer=
         setTimeout(
-            function(){
-
-                message.style.opacity="0";
-
+            ()=>{
+                message.textContent="";
             },
-            700
+            800
         );
 
 }
 
 
-/* ==========================
-   FORMAT NUMBERS
-========================== */
+/* ==================================
+   GOLDEN COOKIE
+================================== */
 
-function format(number){
+const golden=
+    document.getElementById("golden");
 
-    if(number<1000)
-        return Math.floor(number*10)/10;
+function spawnGolden(){
 
-    const suffix=[
-        "K",
-        "M",
-        "B",
-        "T",
-        "Qa",
-        "Qi"
-    ];
+    golden.style.display="flex";
 
+    golden.style.left=
+        Math.random()*80+10+"%";
 
-    let index=-1;
+    golden.style.top=
+        Math.random()*70+10+"%";
 
-    while(
-        number>=1000 &&
-        index<suffix.length-1
-    ){
-
-        number/=1000;
-
-        index++;
-
-    }
-
-
-    return number.toFixed(2)
-        +suffix[index];
-
-}
-
-
-/* ==========================
-   GAME LOOP
-========================== */
-
-function gameLoop(){
-
-    const now=Date.now();
-
-    const dt=
-        (now-lastTime)/1000;
-
-    lastTime=now;
-
-
-    const gained=
-        getCPS()*dt;
-
-
-    cookies+=gained;
-
-    totalCookies+=gained;
-
-
-    update();
-
-    checkAchievements();
-
-
-    requestAnimationFrame(
-        gameLoop
+    setTimeout(
+        ()=>{
+            golden.style.display="none";
+        },
+        7000
     );
 
 }
 
+golden.addEventListener(
+    "click",
+    ()=>{
 
-/* ==========================
+        const bonus=
+            Math.max(
+                100,
+                getCPS()*30
+            );
+
+        cookies+=bonus;
+        totalCookies+=bonus;
+
+        golden.style.display="none";
+
+        showMessage(
+            "✨ GOLDEN COOKIE +"+
+            format(bonus)
+        );
+
+        updateDisplay();
+        checkAchievements();
+
+    }
+);
+
+setInterval(
+    ()=>{
+        if(Math.random()<.35)
+            spawnGolden();
+    },
+    12000
+);
+
+
+/* ==================================
    SAVE
-========================== */
+================================== */
 
 function saveGame(){
 
-    const saveData={
+    const save={
 
         cookies,
         totalCookies,
         clickPower,
         buildings,
-        boughtUpgrades,
+        boughtSpecial:
+            specialUpgrades.map(
+                u=>u.bought
+            ),
         achievements
 
     };
 
-
     localStorage.setItem(
         "cookieFactorySave",
-        JSON.stringify(saveData)
+        JSON.stringify(save)
     );
 
-
-    showMessage(
-        "💾 GAME SAVED!"
-    );
+    showMessage("💾 SAVED!");
 
 }
 
 
-/* ==========================
+document.getElementById("save")
+.addEventListener(
+    "click",
+    saveGame
+);
+
+
+/* ==================================
    LOAD
-========================== */
+================================== */
 
 function loadGame(){
 
-    const data=
+    const raw=
         localStorage.getItem(
             "cookieFactorySave"
         );
 
-
-    if(!data)
+    if(!raw)
         return;
-
 
     try{
 
         const save=
-            JSON.parse(data);
-
+            JSON.parse(raw);
 
         cookies=
             save.cookies||0;
@@ -1072,13 +1034,12 @@ function loadGame(){
         clickPower=
             save.clickPower||1;
 
-
         if(save.buildings){
 
-            for(let key in save.buildings){
+            for(let key in buildings){
 
                 if(
-                    buildings[key]!==undefined
+                    save.buildings[key]!==undefined
                 ){
 
                     buildings[key]=
@@ -1090,42 +1051,31 @@ function loadGame(){
 
         }
 
-
-        boughtUpgrades=
-            save.boughtUpgrades||[];
-
         achievements=
             save.achievements||[];
 
+        if(save.boughtSpecial){
 
-        /*
-        Re-apply purchased upgrades.
-        */
+            save.boughtSpecial.forEach(
+                (bought,index)=>{
 
-        for(
-            let i=0;
-            i<boughtUpgrades.length;
-            i++
-        ){
+                    if(bought){
 
-            const upgrade=
-                upgrades[
-                    boughtUpgrades[i]
-                ];
+                        specialUpgrades[
+                            index
+                        ].bought=true;
 
-            /*
-            The basic save stores the
-            already-modified clickPower.
-            We don't reapply click upgrades.
-            */
+                    }
+
+                }
+            );
 
         }
 
-
-    }catch(e){
+    }catch(error){
 
         console.log(
-            "Save could not be loaded."
+            "Save file could not be loaded."
         );
 
     }
@@ -1133,33 +1083,95 @@ function loadGame(){
 }
 
 
-/* ==========================
+/* ==================================
    RESET
-========================== */
+================================== */
 
-function resetGame(){
+document.getElementById("reset")
+.addEventListener(
+    "click",
+    ()=>{
 
-    if(
-        !confirm(
-            "Reset your entire cookie empire?"
-        )
-    )
-        return;
+        if(
+            confirm(
+                "Are you sure you want to reset?"
+            )
+        ){
+
+            localStorage.removeItem(
+                "cookieFactorySave"
+            );
+
+            location.reload();
+
+        }
+
+    }
+);
 
 
-    localStorage.removeItem(
-        "cookieFactorySave"
-    );
+/* ==================================
+   GAME LOOP
+================================== */
 
+let lastTime=performance.now();
 
-    location.reload();
+function gameLoop(){
+
+    const now=
+        performance.now();
+
+    const dt=
+        Math.min(
+            .1,
+            (now-lastTime)/1000
+        );
+
+    lastTime=now;
+
+    const cps=getCPS();
+
+    cookies+=cps*dt;
+    totalCookies+=cps*dt;
+
+    document.getElementById("total")
+        .textContent=
+            format(cookies)+" cookies";
+
+    document.getElementById("perSecond")
+        .textContent=
+            "+"+
+            format(cps)+
+            " cookies / second";
+
+    /*
+       Only refresh button states
+       periodically instead of rebuilding
+       them every frame.
+    */
+
+    requestAnimationFrame(gameLoop);
 
 }
 
 
-/* ==========================
+/* ==================================
+   REFRESH BUTTON STATES
+================================== */
+
+setInterval(
+    ()=>{
+        renderBuildings();
+        renderSpecialUpgrades();
+        checkAchievements();
+    },
+    250
+);
+
+
+/* ==================================
    AUTO SAVE
-========================== */
+================================== */
 
 setInterval(
     saveGame,
@@ -1167,25 +1179,16 @@ setInterval(
 );
 
 
-/* ==========================
-   GOLDEN COOKIE TIMER
-========================== */
-
-setInterval(
-    spawnGoldenCookie,
-    12000
-);
-
-
-/* ==========================
-   INITIALIZE
-========================== */
+/* ==================================
+   START
+================================== */
 
 loadGame();
 
+renderBuildings();
+renderSpecialUpgrades();
 renderAchievements();
-
-update();
+updateDisplay();
 
 gameLoop();
 
